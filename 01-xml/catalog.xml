@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <catalog xmlns="http://www.example.com/books"
-        xmlns:authors="http://www.example.com/authors">
+        xmlns:authors="http://www.example.com/annuaire">
     <book id="bk102">
         <authors:authorRef ref="A03"/>
         <title>Midnight Rain</title>
