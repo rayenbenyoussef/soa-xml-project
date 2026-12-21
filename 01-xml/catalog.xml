@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+    <author id="A01">
+        <name>Gambardella, Matthew</name>
+        <birthdate>1975-05-15</birthdate>
+        <nationality>American</nationality>
+    </author>
+    <author id="A02">
+        <name>Ralls, Kim</name>
+        <birthdate>1980-08-22</birthdate>
+        <nationality>British</nationality>
+    </author>
+    <author id="A03">
+        <name>Corets, Eva</name>
+        <birthdate>1978-03-10</birthdate>
+        <nationality>Canadian</nationality>
+    </author>
+    <author id="A012">
+        <name>rayen by</name>
+        <birthdate>2005-03-10</birthdate>
+        <nationality>tunisian</nationality>
+    </author>
+
+
+    <book id="bk102">
+        <authorRef ref="A03"/>
+        <title>Midnight Rain</title>
+        <genre>Fantasy</genre>
+        <price>5.95</price>
+        <publish_date>2000-12-16</publish_date>
+        <description>A former architect battles corporate zombies, an evil sorceress, and her own childhood to become queen of the world.</description>
+    </book>
+    <book id="bk103">
+        <authorRef ref="A012"/>
+        <title>Maeve Ascendant</title>
+        <genre>Fantasy</genre>
+        <price>5.95</price>
+        <publish_date>2000-11-17</publish_date>
+        <description>After the collapse of a nanotechnology society in England, the young survivors lay the foundation for a new society.</description>
+    </book>
+    <book id="bk104">
+        <authorRef ref="A012"/>
+        <title> Tom &amp; Jerry</title>
+        <genre>Comedy</genre>
+        <price>5.95</price>
+        <publish_date>2021-11-17</publish_date>
+        <description>Tom and Jerry are a pair of cartoon characters created in 1940 by William Hanna and Joseph Barbera. The series centers on a rivalry between its two title characters, Tom, a cat, and Jerry, a mouse.</description>
+    </book>
+    <book id="bk105">
+        <authorRef ref="A01"/>
+        <title> learn XML</title>
+        <genre>Education</genre>
+        <price>15.95</price>
+        <publish_date>2022-01-10</publish_date>
+        <description><![CDATA[This book provides a comprehensive introduction to XML, covering its < tags > & entities using " and ' too]]></description>
+    </book>
+
+</catalog>
