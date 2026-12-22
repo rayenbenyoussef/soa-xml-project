@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--<!DOCTYPE bibliotheque SYSTEM
-"../02-dtd/bibliotheque.dtd">-->
+"../validation/dtd/bibliotheque.dtd">-->
 <bibliotheque xmlns="http://www.example.com/bibliotheque"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.example.com/bibliotheque ../03-xsd/bibliotheque.xsd">
+    xsi:schemaLocation="http://www.example.com/bibliotheque ../validation/xsd/bibliotheque.xsd">
     <book id="bk102" authorRef="A03">
         <title>Midnight Rain</title>
         <genre>Fantasy</genre>
