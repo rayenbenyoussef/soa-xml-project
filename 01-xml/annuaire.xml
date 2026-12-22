@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--<!DOCTYPE annuaire SYSTEM "../02-dtd/annuaire.dtd">-->
-<annuaire xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:noNamespaceSchemaLocation="../03-xsd/annuaire.xsd">
+<!--<!DOCTYPE annuaire SYSTEM
+"../02-dtd/annuaire.dtd">-->
+<annuaire xmlns="http://www.example.com/annuaire"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.example.com/annuaire ../03-xsd/annuaire.xsd">
     <contact id="A01">
         <name>Gambardella, Matthew</name>
         <title>Mr.</title>

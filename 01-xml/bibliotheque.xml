@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--<!DOCTYPE bibliotheque SYSTEM "../02-dtd/bibliotheque.dtd">-->
-<bibliotheque xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-              xsi:noNamespaceSchemaLocation="../03-xsd/bibliotheque.xsd">
+<!--<!DOCTYPE bibliotheque SYSTEM
+"../02-dtd/bibliotheque.dtd">-->
+<bibliotheque xmlns="http://www.example.com/bibliotheque"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.example.com/bibliotheque ../03-xsd/bibliotheque.xsd">
     <book id="bk102" authorRef="A03">
         <title>Midnight Rain</title>
         <genre>Fantasy</genre>
@@ -34,5 +36,15 @@
         <publish_date>2022-01-10</publish_date>
         <description><![CDATA[This book provides a comprehensive introduction to XML, covering its < tags > & entities using " and ' too]]></description>
     </book>
+    <shelf id="shelf01">
+        <bookRef ref="bk103"/>
+        <bookRef ref="bk105"/>
+    </shelf>
+    <shelf id="shelf02">
+        <bookRef ref="bk102"/>
+    </shelf>
+    <shelf id="shelf03">
+        <bookRef ref="bk104"/>
+    </shelf>
 
 </bibliotheque>

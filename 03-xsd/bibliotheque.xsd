@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://www.example.com/bibliotheque"
+    targetNamespace="http://www.example.com/bibliotheque"
+    elementFormDefault="qualified">
     <xs:simpleType name="pricetext">
         <xs:restriction base="xs:decimal">
             <xs:minInclusive value="0"></xs:minInclusive>
@@ -23,8 +26,37 @@
                         <xs:attribute name="authorRef" type="xs:string" use="required"></xs:attribute>
                     </xs:complexType>
                 </xs:element>
-
+                <xs:element name="shelf" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="bookRef" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:attribute name="ref" type="xs:IDREF" use="required"></xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"></xs:attribute>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
+
+        <xs:key name="bookKey" id="bookKey">
+            <xs:selector xpath="book" />
+            <xs:field xpath="@id" />
+        </xs:key>
+
+        <xs:keyref name="bookRefKeyRef" refer="bookKey">
+            <xs:selector xpath="bookRef" />
+            <xs:field xpath="@ref" />
+        </xs:keyref>
+
+
+        <xs:unique name="uniqueBookReference">
+            <xs:selector xpath="bookRef" />
+            <xs:field xpath="@ref" />
+        </xs:unique>
     </xs:element>
+
+
 </xs:schema>
