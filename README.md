@@ -59,15 +59,14 @@ This implementation adheres strictly to the fundamental triangular SOA operation
 ```
 .
 ├── xml/
-│   ├── catalog.xml               # Primary XML dataset (Well-formed data hierarchy)
 │   ├── bibliotheque.xml          # Library dataset with relational ID/IDREF attributes
 │   └── annuaire.xml              # Contact directory dataset linked to XSL stylesheet
 ├── validation/
 │   ├── dtd/
-│   │   ├── catalog.dtd           # External DTD grammar file
+│   │   ├── annuaire.dtd           # External DTD grammar file
 │   │   └── bibliotheque.dtd     # Library DTD defining relational element constraints
 │   └── xsd/
-│       ├── catalog.xsd           # XML Schema with simple/complex types and facets
+│       ├── bibliotheque.xsd           # XML Schema with simple/complex types and facets
 │       └── annuaire.xsd          # Contact directory schema enforcing pattern restrictions
 ├── xslt/
 │   ├── annuaire.xsl              # XSLT stylesheet transforming contact XML to HTML
