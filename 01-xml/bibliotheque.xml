@@ -45,6 +45,7 @@
     </shelf>
     <shelf id="shelf03">
         <bookRef ref="bk104"/>
+        
     </shelf>
 
 </bibliotheque>
