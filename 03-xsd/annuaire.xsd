@@ -1,4 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
+    <xs:simpleType name="emailtext">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@]+@[^@]+\.\w+"></xs:pattern>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="phoneText">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+?\d[\d ]{7,14}\d" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="annuaire">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="contact" maxOccurs="unbounded" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="name" type="xs:string" />
+                            <xs:element name="title" type="xs:string" minOccurs="0" />
+                            <xs:element name="jobTitle" type="xs:string" />
+                            <xs:element name="birthdate" type="xs:date" />
+                            <xs:element name="nationality" type="xs:string" />
+                            <xs:choice maxOccurs="unbounded">
+                                <xs:element name="email">
+                                    <xs:complexType>
+                                        <xs:simpleContent>
+                                            <xs:extension base="emailtext">
+                                                <xs:attribute name="verified" default="no">
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:enumeration value="yes" />
+                                                            <xs:enumeration value="no" />
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                                </xs:attribute>
+                                            </xs:extension>
+                                        </xs:simpleContent>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="phone" type="phoneText"></xs:element>
+                            </xs:choice>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"></xs:attribute>
+                    </xs:complexType>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
 </xs:schema>

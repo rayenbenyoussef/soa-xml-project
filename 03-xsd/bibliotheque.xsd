@@ -1,4 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:simpleType name="pricetext">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"></xs:minInclusive>
+            <xs:maxInclusive value="1000"></xs:maxInclusive>
+            <xs:fractionDigits value="2"></xs:fractionDigits>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:element name="bibliotheque">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="book" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="title" type="xs:string"></xs:element>
+                            <xs:element name="genre" type="xs:string" minOccurs="0"></xs:element>
+                            <xs:element name="price" type="pricetext"></xs:element>
+                            <xs:element name="publish_date" type="xs:date"></xs:element>
+                            <xs:element name="description" type="xs:string"></xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"></xs:attribute>
+                        <xs:attribute name="authorRef" type="xs:string" use="required"></xs:attribute>
+                    </xs:complexType>
+                </xs:element>
 
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
 </xs:schema>
