@@ -1,32 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<authors xmlns="http://www.example.com/annuaire">
-    <author id="A01">
+<!DOCTYPE annuaire SYSTEM "../02-dtd/annuaire.dtd">
+<annuaire>
+    <contact id="A01">
         <name>Gambardella, Matthew</name>
         <title>Mr.</title>
+        <jobTitle>author</jobTitle>
         <birthdate>1975-05-15</birthdate>
         <nationality>American</nationality>
-        <email>gambardella@gmail.com</email>
-    </author>
-    <author id="A02">
+        <email verified="no">gambardella@gmail.com</email>
+    </contact>
+    <contact id="A02">
         <name>Ralls, Kim</name>
         <title>Ms.</title>
+        <jobTitle>author</jobTitle>
         <birthdate>1980-08-22</birthdate>
         <nationality>British</nationality>
         <email>ralls@gmail.com</email>
-    </author>
-    <author id="A03">
+    </contact>
+    <contact id="A03">
         <name>Corets, Eva</name>
         <title>Mrs.</title>
+        <jobTitle>author</jobTitle>
         <birthdate>1978-03-10</birthdate>
         <nationality>Canadian</nationality>
-        <email>corets@gmail.com</email>
-    </author>
-    <author id="A012">
+        <email verified="no">corets@gmail.com</email>
+    </contact>
+    <contact id="A012">
         <name>rayen by</name>
         <title>Mr.</title>
+        <jobTitle>author</jobTitle>
         <birthdate>2005-03-10</birthdate>
         <nationality>tunisian</nationality>
-        <email>ryan@gmail.com
-    </author>
+        <email verified="yes">ryan@gmail.com</email>
+    </contact>
+    <contact id="A013">
+        <name>rayen dt</name>
+        <title>Mr.</title>
+        <jobTitle>data science</jobTitle>
+        <birthdate>2005-03-10</birthdate>
+        <nationality>tunisian</nationality>
+        <email verified="yes">ryan@gmail.com</email>
+    </contact>
 
-</authors>
+</annuaire>

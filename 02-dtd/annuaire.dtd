@@ -1,0 +1,12 @@
+<!ELEMENT annuaire (contact*)>
+<!ATTLIST xmlns xmlns CDATA #FIXED "http://www.example.com/annuaire">
+<!ELEMENT contact (name, title?, jobTitle, birthdate,nationality,(email | phone)+)>
+<!ATTLIST contact id ID #REQUIRED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT jobTitle (#PCDATA)>
+<!ELEMENT birthdate (#PCDATA)>
+<!ELEMENT nationality (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ATTLIST email verified (yes | no) "no">
+<!ELEMENT phone (#PCDATA)>

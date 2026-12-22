@@ -1,0 +1,10 @@
+<!ELEMENT bibliotheque (book+)>
+<!ATTLIST xmlns xmlns CDATA #FIXED "http://www.example.com/bibliotheque">
+<!ELEMENT book (title, genre?, price, publish_date, description)>
+<!ATTLIST book id ID #REQUIRED>
+<!ATTLIST book authorRef CDATA #REQUIRED>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT genre (#PCDATA)>
+<!ELEMENT price (#PCDATA)>
+<!ELEMENT publish_date (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
