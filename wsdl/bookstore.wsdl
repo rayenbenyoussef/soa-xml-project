@@ -1,75 +1,128 @@
 
-<types xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <xsd:schema targetNamespace="http://www.example.com/bookstore"
-    elementFormDefault="qualified">
 
-    <xsd:element name="getBookByIdRequest">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="bookId" type="xsd:string"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://www.example.com/bookstore"
+    targetNamespace="http://www.example.com/bookstore">
 
-    <xsd:element name="getBookByIdResponse">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="title" type="xsd:string"></xsd:element>
-                <xsd:element name="genre" type="xsd:string"></xsd:element>
-                <xsd:element name="price" type="xsd:decimal"></xsd:element>
-                <xsd:element name="publish_date" type="xsd:date"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
+    <wsdl:types>    
+        <xsd:schema  targetNamespace="http://www.example.com/bookstore"
+            elementFormDefault="qualified">
+            <xsd:element name="getBookByIdRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="bookId" type="xsd:string"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
-    <xsd:element name="getBooksNumberRequest">
-        <xsd:complexType/>
-    </xsd:element>
+            <xsd:element name="getBookByIdResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="title" type="xsd:string"></xsd:element>
+                        <xsd:element name="genre" type="xsd:string"></xsd:element>
+                        <xsd:element name="price" type="xsd:decimal"></xsd:element>
+                        <xsd:element name="publish_date" type="xsd:date"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
-    <xsd:element name="getBooksNumberResponse">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="quantity" type="xsd:int"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
+            <xsd:element name="getBooksNumberRequest">
+                <xsd:complexType/>
+            </xsd:element>
 
-    <xsd:element name="placeOrderRequest">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="bookID" type="xsd:string"></xsd:element>
-                <xsd:element name="quantity" type="xsd:int"></xsd:element>
-                <xsd:element name="clientID" type="xsd:string"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
+            <xsd:element name="getBooksNumberResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="quantity" type="xsd:int"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
-    <xsd:element name="placeOrderResponse">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="orderID" type="xsd:string"></xsd:element>
-                <xsd:element name="status" type="xsd:string"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
+            <xsd:element name="placeOrderRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="bookID" type="xsd:string"></xsd:element>
+                        <xsd:element name="quantity" type="xsd:int"></xsd:element>
+                        <xsd:element name="clientID" type="xsd:string"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
-    <xsd:element name="getOrderStatusRequest">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="orderID" type="xsd:string"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
+            <xsd:element name="placeOrderResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="orderID" type="xsd:string"></xsd:element>
+                        <xsd:element name="status" type="xsd:string"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
-    <xsd:element name="getOrderStatusResponse">
-        <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element name="clientName" type="xsd:string"></xsd:element>
-                <xsd:element name="status" type="xsd:string"></xsd:element>
-                <xsd:element name="orderDate" type="xsd:date"></xsd:element>
-            </xsd:sequence>
-        </xsd:complexType>
-    </xsd:element>
-</xsd:schema>
+            <xsd:element name="getOrderStatusRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="orderID" type="xsd:string"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
-</types>
+            <xsd:element name="getOrderStatusResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="clientName" type="xsd:string"></xsd:element>
+                        <xsd:element name="status" type="xsd:string"></xsd:element>
+                        <xsd:element name="orderDate" type="xsd:date"></xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </wsdl:types>
+
+    <wsdl:message name="getBookByIdRequest">
+        <wsdl:part name="parameters" element="tns:getBookByIdRequest"></wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getBookByIdResponse">
+        <wsdl:part name="parameters" element="tns:getBookByIdResponse"></wsdl:part>
+    </wsdl:message>
+
+    <wsdl:message name="getBooksNumberRequest">
+        <wsdl:part name="parameters" element="tns:getBooksNumberRequest"></wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getBooksNumberResponse">
+        <wsdl:part name="parameters" element="tns:getBooksNumberResponse"></wsdl:part>
+    </wsdl:message>
+
+    <wsdl:message name="placeOrderRequest">
+        <wsdl:part name="parameters" element="tns:placeOrderRequest"></wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="placeOrderResponse">
+        <wsdl:part name="parameters" element="tns:placeOrderResponse"></wsdl:part>
+    </wsdl:message>
+
+    <wsdl:message name="getOrderStatusRequest">
+        <wsdl:part name="parameters" element="tns:getOrderStatusRequest"></wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getOrderStatusResponse">
+        <wsdl:part name="parameters" element="tns:getOrderStatusResponse"></wsdl:part>
+    </wsdl:message>
+
+    <wsdl:portType name="BookstorePortType">
+        <wsdl:operation name="getBookById">
+            <wsdl:input message="tns:getBookByIdRequest"></wsdl:input>
+            <wsdl:output message="tns:getBookByIdResponse"></wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getBooksNumber">
+            <wsdl:input message="tns:getBooksNumberRequest"></wsdl:input>
+            <wsdl:output message="tns:getBooksNumberResponse"></wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="placeOrder">
+            <wsdl:input message="tns:placeOrderRequest"></wsdl:input>
+            <wsdl:output message="tns:placeOrderResponse"></wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getOrderStatus">
+            <wsdl:input message="tns:getOrderStatusRequest"></wsdl:input>
+            <wsdl:output message="tns:getOrderStatusResponse"></wsdl:output>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>
