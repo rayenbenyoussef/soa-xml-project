@@ -1,0 +1,75 @@
+
+<types xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:schema targetNamespace="http://www.example.com/bookstore"
+    elementFormDefault="qualified">
+
+    <xsd:element name="getBookByIdRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="bookId" type="xsd:string"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="getBookByIdResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="title" type="xsd:string"></xsd:element>
+                <xsd:element name="genre" type="xsd:string"></xsd:element>
+                <xsd:element name="price" type="xsd:decimal"></xsd:element>
+                <xsd:element name="publish_date" type="xsd:date"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="getBooksNumberRequest">
+        <xsd:complexType/>
+    </xsd:element>
+
+    <xsd:element name="getBooksNumberResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="quantity" type="xsd:int"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="placeOrderRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="bookID" type="xsd:string"></xsd:element>
+                <xsd:element name="quantity" type="xsd:int"></xsd:element>
+                <xsd:element name="clientID" type="xsd:string"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="placeOrderResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderID" type="xsd:string"></xsd:element>
+                <xsd:element name="status" type="xsd:string"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="getOrderStatusRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="orderID" type="xsd:string"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="getOrderStatusResponse">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="clientName" type="xsd:string"></xsd:element>
+                <xsd:element name="status" type="xsd:string"></xsd:element>
+                <xsd:element name="orderDate" type="xsd:date"></xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>
+
+</types>
