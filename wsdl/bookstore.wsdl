@@ -125,4 +125,55 @@
             <wsdl:output message="tns:getOrderStatusResponse"></wsdl:output>
         </wsdl:operation>
     </wsdl:portType>
+
+    <wsdl:binding name="bookstoreBinding" type="tns:BookstorePortType">
+
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"></soap:binding>
+
+        <wsdl:operation name="getBookById">
+            <soap:operation soapAction="http://www.example.com/bookstore/getBookById"></soap:operation>
+            <wsdl:input>
+                <soap:body use="literal"></soap:body>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"></soap:body>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="getBooksNumber">
+            <soap:operation soapAction="http://www.example.com/bookstore/getBooksNumber"></soap:operation>
+            <wsdl:input>
+                <soap:body use="literal"></soap:body>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"></soap:body>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="placeOrder">
+            <soap:operation soapAction="http://www.example.com/bookstore/placeOrder"></soap:operation>
+            <wsdl:input>
+                <soap:body use="literal"></soap:body>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"></soap:body>
+            </wsdl:output>
+        </wsdl:operation>
+
+        <wsdl:operation name="getOrderStatus">
+            <soap:operation soapAction="http://www.example.com/bookstore/getOrderStatus"></soap:operation>
+            <wsdl:input>
+                <soap:body use="literal"></soap:body>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"></soap:body>
+            </wsdl:output>
+        </wsdl:operation>
+
+    </wsdl:binding>
+    <wsdl:service name="BookstoreService">
+        <wsdl:port name="BookstorePort" binding="tns:bookstoreBinding">
+            <soap:address location="http://localhost:8080/bookstore"></soap:address>
+        </wsdl:port>
+    </wsdl:service>
 </wsdl:definitions>
