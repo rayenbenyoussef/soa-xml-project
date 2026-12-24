@@ -1,4 +1,4 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 
 <wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
     xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
@@ -12,7 +12,7 @@
             <xsd:element name="getBookByIdRequest">
                 <xsd:complexType>
                     <xsd:sequence>
-                        <xsd:element name="bookId" type="xsd:string"></xsd:element>
+                        <xsd:element name="bookID" type="xsd:string"></xsd:element>
                     </xsd:sequence>
                 </xsd:complexType>
             </xsd:element>
@@ -76,6 +76,15 @@
                     </xsd:sequence>
                 </xsd:complexType>
             </xsd:element>
+            <xsd:element name="OutOfStockFault">
+                <xsd:complexType>
+                    <xsd:sequence>
+                      <xsd:element name="bookID" type="xsd:string"/>
+                      <xsd:element name="available" type="xsd:int"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
         </xsd:schema>
     </wsdl:types>
 
@@ -106,8 +115,11 @@
     <wsdl:message name="getOrderStatusResponse">
         <wsdl:part name="parameters" element="tns:getOrderStatusResponse"></wsdl:part>
     </wsdl:message>
+    <wsdl:message name="OutOfStockFault">
+        <wsdl:part name="fault" element="tns:OutOfStockFault"></wsdl:part>
+    </wsdl:message>
 
-    <wsdl:portType name="BookstorePortType">
+    <wsdl:portType name="bookstorePortType">
         <wsdl:operation name="getBookById">
             <wsdl:input message="tns:getBookByIdRequest"></wsdl:input>
             <wsdl:output message="tns:getBookByIdResponse"></wsdl:output>
@@ -119,6 +131,7 @@
         <wsdl:operation name="placeOrder">
             <wsdl:input message="tns:placeOrderRequest"></wsdl:input>
             <wsdl:output message="tns:placeOrderResponse"></wsdl:output>
+            <wsdl:fault name="OutOfStockFault" message="tns:OutOfStockFault"/>
         </wsdl:operation>
         <wsdl:operation name="getOrderStatus">
             <wsdl:input message="tns:getOrderStatusRequest"></wsdl:input>
@@ -126,7 +139,7 @@
         </wsdl:operation>
     </wsdl:portType>
 
-    <wsdl:binding name="bookstoreBinding" type="tns:BookstorePortType">
+    <wsdl:binding name="bookstoreBinding" type="tns:bookstorePortType">
 
         <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"></soap:binding>
 
@@ -158,6 +171,9 @@
             <wsdl:output>
                 <soap:body use="literal"></soap:body>
             </wsdl:output>
+            <wsdl:fault name="OutOfStockFault">
+                <soap:fault name="OutOfStockFault" use="literal"/>
+            </wsdl:fault>
         </wsdl:operation>
 
         <wsdl:operation name="getOrderStatus">
