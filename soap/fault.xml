@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:bs="http://www.example.com/bookstore">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Server</faultcode>
+      <faultstring>Not enough stock for the requested book</faultstring>
+      <detail>
+        <bs:OutOfStockFault>
+          <bs:bookID>bk102</bs:bookID>
+          <bs:available>1</bs:available>
+        </bs:OutOfStockFault>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

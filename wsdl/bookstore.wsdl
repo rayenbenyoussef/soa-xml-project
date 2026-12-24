@@ -84,9 +84,21 @@
                     </xsd:sequence>
                 </xsd:complexType>
             </xsd:element>
+            <xsd:element name="auth">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="username" type="xsd:string"/>
+                        <xsd:element name="token" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
 
         </xsd:schema>
     </wsdl:types>
+
+    <wsdl:message name="authHeader">
+        <wsdl:part name="auth" element="tns:auth"/>
+    </wsdl:message>
 
     <wsdl:message name="getBookByIdRequest">
         <wsdl:part name="parameters" element="tns:getBookByIdRequest"></wsdl:part>
@@ -115,6 +127,7 @@
     <wsdl:message name="getOrderStatusResponse">
         <wsdl:part name="parameters" element="tns:getOrderStatusResponse"></wsdl:part>
     </wsdl:message>
+
     <wsdl:message name="OutOfStockFault">
         <wsdl:part name="fault" element="tns:OutOfStockFault"></wsdl:part>
     </wsdl:message>
@@ -145,7 +158,9 @@
 
         <wsdl:operation name="getBookById">
             <soap:operation soapAction="http://www.example.com/bookstore/getBookById"></soap:operation>
+
             <wsdl:input>
+                <soap:header message="tns:authHeader" part="auth" use="literal"/>
                 <soap:body use="literal"></soap:body>
             </wsdl:input>
             <wsdl:output>
@@ -156,6 +171,7 @@
         <wsdl:operation name="getBooksNumber">
             <soap:operation soapAction="http://www.example.com/bookstore/getBooksNumber"></soap:operation>
             <wsdl:input>
+                <soap:header message="tns:authHeader" part="auth" use="literal"/>
                 <soap:body use="literal"></soap:body>
             </wsdl:input>
             <wsdl:output>
@@ -166,6 +182,7 @@
         <wsdl:operation name="placeOrder">
             <soap:operation soapAction="http://www.example.com/bookstore/placeOrder"></soap:operation>
             <wsdl:input>
+                <soap:header message="tns:authHeader" part="auth" use="literal"/>
                 <soap:body use="literal"></soap:body>
             </wsdl:input>
             <wsdl:output>
@@ -179,6 +196,7 @@
         <wsdl:operation name="getOrderStatus">
             <soap:operation soapAction="http://www.example.com/bookstore/getOrderStatus"></soap:operation>
             <wsdl:input>
+                <soap:header message="tns:authHeader" part="auth" use="literal"/>
                 <soap:body use="literal"></soap:body>
             </wsdl:input>
             <wsdl:output>

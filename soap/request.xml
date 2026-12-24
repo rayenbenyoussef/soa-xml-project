@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+                xmlns:bs="http://www.example.com/bookstore">
+    
+    <soap:Header>
+        <bs:authentication>
+            <bs:username>user123</bs:username>
+            <bs:password>pass456</bs:password>
+        </bs:authentication>
+    </soap:Header>
+    <soap:Body>
+        <bs:getBookByIdRequest >
+            <bs:bookID>bk101</bs:bookID>
+        </bs:getBookByIdRequest>
+
+        <bs:getBooksNumberRequest/>
+
+        <bs:placeOrderRequest>
+            <bs:bookID>bk101</bs:bookID>
+            <bs:quantity>2</bs:quantity>
+            <bs:clientID>client123</bs:clientID>
+        </bs:placeOrderRequest>
+
+        <bs:getOrderStatusRequest>
+            <bs:orderID>order456</bs:orderID>
+        </bs:getOrderStatusRequest>
+
+    </soap:Body>
+</soap:Envelope>
